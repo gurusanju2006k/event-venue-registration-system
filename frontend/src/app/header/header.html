@@ -1,0 +1,22 @@
+<header class="topbar">
+  <a class="brand" routerLink="/"
+    ><span class="brand-icon">✦</span
+    ><span
+      ><strong>gather<span class="brand-dot">.</span></strong
+      ><small>EVENT MANAGEMENT</small></span
+    ></a
+  >
+  <nav aria-label="Main navigation">
+    <a
+      routerLink="/"
+      [routerLinkActiveOptions]="{exact:true}"
+      routerLinkActive="active"
+      >Overview</a
+    ><a routerLink="/events" routerLinkActive="active">Events</a
+    ><a routerLink="/sessions" routerLinkActive="active">Sessions</a
+    ><a routerLink="/venues" routerLinkActive="active">Venues</a
+    ><a routerLink="/speakers" routerLinkActive="active">Speakers</a
+    ><a routerLink="/registrations" routerLinkActive="active">Registrations</a>
+  </nav>
+  <div class="top-note"><span class="dot"></span> Event workspace</div>
+</header>

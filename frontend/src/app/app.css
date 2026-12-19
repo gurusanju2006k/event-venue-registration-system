@@ -1,0 +1,5 @@
+.app-main {
+  max-width: 1440px;
+  margin: auto;
+  padding: 36px clamp(20px, 4vw, 60px) 60px;
+}

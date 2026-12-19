@@ -1,0 +1,127 @@
+<div class="eyebrow">YOUR EVENT WORKSPACE <span> / </span> OVERVIEW</div>
+<section class="welcome">
+  <div>
+    <p class="kicker">THE BIG PICTURE</p>
+    <h1>Everything in one place<span>.</span></h1>
+    <p class="subtitle">
+      Plan memorable events, manage your spaces, and keep every detail on track.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/events" class="button primary"
+        >Explore events <span>↗</span></a
+      ><a routerLink="/sessions" class="button light">View timetable</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+    <div class="ticket">
+      <div class="ticket-top">✦ &nbsp; GATHER / EVENTS</div>
+      <div class="ticket-title">Made for<br />great moments<span>.</span></div>
+      <div class="ticket-bottom">
+        PLAN &nbsp; • &nbsp; CONNECT &nbsp; • &nbsp; CREATE
+      </div>
+    </div>
+    <span class="spark">✳</span>
+  </div>
+</section>
+<div *ngIf="error" class="alert alert-danger mt-4">{{error}}</div>
+<div *ngIf="loading" class="empty">Loading dashboard…</div>
+<ng-container *ngIf="!loading && !error"
+  ><section class="stats">
+    <div class="stat">
+      <div class="stat-icon lavender">✳</div>
+      <div><span>Total events</span><strong>{{events.length}}</strong></div>
+      <small>All event records</small>
+    </div>
+    <div class="stat">
+      <div class="stat-icon blue">◷</div>
+      <div><span>Upcoming</span><strong>{{upcoming.length}}</strong></div>
+      <small>Events on your calendar</small>
+    </div>
+    <div class="stat">
+      <div class="stat-icon mint">♙</div>
+      <div>
+        <span>Active registrations</span><strong>{{activeTotal}}</strong>
+      </div>
+      <small>Across all events</small>
+    </div>
+    <div class="stat">
+      <div class="stat-icon peach">⌂</div>
+      <div><span>Venues</span><strong>{{venues.length}}</strong></div>
+      <small>Spaces in your directory</small>
+    </div>
+  </section>
+  <section class="content-grid">
+    <div class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="kicker">WHAT'S COMING UP</p>
+          <h2>Upcoming events</h2>
+          <p>Events ordered by start date.</p>
+        </div>
+        <a routerLink="/events" class="text-link">View all ↗</a>
+      </div>
+      <div class="empty" *ngIf="!upcoming.length">
+        No upcoming events yet. Create an event to get started.
+      </div>
+      <div class="event-row" *ngFor="let event of upcoming">
+        <div class="event-mark">✦</div>
+        <div class="event-info">
+          <b>{{event['eventName']}}</b
+          ><small
+            >{{event['eventCode']}} · {{event['startDate']}} –
+            {{event['endDate']}}</small
+          >
+        </div>
+        <span class="status">{{event['eventStatus']}}</span
+        ><span class="seats"
+          >{{active(event['eventId'])}} / {{capacity(event['eventId'])}}
+          seats</span
+        >
+      </div>
+    </div>
+    <aside class="panel side">
+      <p class="kicker">QUICK START</p>
+      <h2>A little more organised.</h2>
+      <p>Everything you need for a smooth event starts here.</p>
+      <a routerLink="/venues"><span>01</span> Add your venues <b>↗</b></a
+      ><a routerLink="/speakers"><span>02</span> Set up speakers <b>↗</b></a
+      ><a routerLink="/sessions"
+        ><span>03</span> Schedule a session <b>↗</b></a
+      >
+    </aside>
+  </section>
+  <section class="panel capacity">
+    <div class="section-heading">
+      <div>
+        <p class="kicker">AT A GLANCE</p>
+        <h2>Event capacity</h2>
+        <p>Available seats update as registrations change.</p>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Status</th>
+            <th>Capacity</th>
+            <th>Active</th>
+            <th>Remaining</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let event of events">
+            <td><b>{{event['eventName']}}</b></td>
+            <td><span class="status">{{event['eventStatus']}}</span></td>
+            <td>{{capacity(event['eventId'])}}</td>
+            <td>{{active(event['eventId'])}}</td>
+            <td>{{capacity(event['eventId'])-active(event['eventId'])}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="empty" *ngIf="!events.length">No events to display.</div>
+  </section></ng-container
+>

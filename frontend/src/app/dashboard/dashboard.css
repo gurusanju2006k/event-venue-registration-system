@@ -1,0 +1,267 @@
+.welcome {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #29275d;
+  padding: 43px 48px;
+  color: #fff;
+  min-height: 265px;
+}
+.welcome > div:first-child {
+  z-index: 1;
+}
+.welcome h1 {
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 700;
+  letter-spacing: -1.8px;
+  margin: 10px 0;
+}
+.welcome h1 span {
+  color: #b9aeff;
+}
+.welcome .kicker {
+  color: #b7b1ef;
+}
+.subtitle {
+  color: #c5c4df;
+  max-width: 470px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 23px;
+}
+.hero-art {
+  position: absolute;
+  right: 7%;
+  top: 18px;
+  width: 330px;
+  height: 250px;
+}
+.orbit {
+  position: absolute;
+  border: 1px solid #ffffff24;
+  border-radius: 50%;
+  width: 270px;
+  height: 270px;
+  left: 35px;
+  top: -15px;
+}
+.orbit-two {
+  width: 220px;
+  height: 220px;
+  left: 60px;
+  top: 10px;
+}
+.ticket {
+  position: absolute;
+  top: 37px;
+  left: 38px;
+  width: 235px;
+  background: #f4eeff;
+  color: #393365;
+  border-radius: 14px;
+  transform: rotate(9deg);
+  padding: 21px;
+  box-shadow: 0 20px 45px #17163866;
+}
+.ticket-top,
+.ticket-bottom {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  color: #837ab5;
+}
+.ticket-title {
+  font-size: 25px;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin: 24px 0;
+}
+.ticket-title span {
+  color: #7467e6;
+}
+.ticket-bottom {
+  border-top: 1px dashed #c4bde0;
+  padding-top: 12px;
+}
+.spark {
+  position: absolute;
+  right: 0;
+  top: 35px;
+  font-size: 46px;
+  color: #e6c37c;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+}
+.stat,
+.panel {
+  background: white;
+  border: 1px solid #eaecf2;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #27314d06;
+}
+.stat {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 45px 1fr;
+  gap: 12px;
+}
+.stat-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-size: 21px;
+}
+.lavender {
+  background: #efedff;
+  color: #695ce1;
+}
+.blue {
+  background: #e8f2ff;
+  color: #5a90da;
+}
+.mint {
+  background: #e5f8ef;
+  color: #35aa78;
+}
+.peach {
+  background: #fff1e7;
+  color: #db9a63;
+}
+.stat span,
+.stat small {
+  display: block;
+  color: #8d96a7;
+  font-size: 12px;
+}
+.stat strong {
+  display: block;
+  font-size: 25px;
+  line-height: 1.3;
+  color: #212a42;
+}
+.stat small {
+  grid-column: 1/3;
+}
+.content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+}
+.panel {
+  padding: 26px;
+}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: start;
+}
+.panel h2 {
+  font-size: 18px;
+  color: #202b43;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  margin: 5px 0 6px;
+}
+.panel p:not(.kicker) {
+  font-size: 12px;
+  color: #939cad;
+}
+.text-link {
+  font-size: 12px;
+  color: #6559d7;
+  text-decoration: none;
+  font-weight: 700;
+}
+.event-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-top: 1px solid #f1f2f6;
+  padding: 15px 0;
+}
+.event-mark {
+  display: grid;
+  place-items: center;
+  background: #f2efff;
+  color: #6d61d9;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.event-info {
+  flex: 1;
+}
+.event-info b,
+.event-info small {
+  display: block;
+}
+.event-info b {
+  font-size: 13px;
+}
+.event-info small {
+  font-size: 11px;
+  color: #9aa3b2;
+  margin-top: 3px;
+}
+.seats {
+  font-size: 11px;
+  color: #8892a4;
+}
+.side {
+  background: #f5f3ff;
+  border-color: #ebe7ff;
+}
+.side > a {
+  display: flex;
+  padding: 15px 0;
+  border-top: 1px solid #e7e3f5;
+  color: #3f4163;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+.side > a span {
+  color: #9b92d7;
+  margin-right: 14px;
+}
+.side > a b {
+  margin-left: auto;
+  color: #6b5ed8;
+}
+.capacity {
+  margin-top: 18px;
+}
+.capacity table {
+  margin-top: 16px;
+}
+@media (max-width: 800px) {
+  .hero-art {
+    display: none;
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+  .welcome {
+    padding: 30px;
+  }
+  .event-row {
+    flex-wrap: wrap;
+  }
+}

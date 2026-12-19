@@ -1,0 +1,102 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f7fb;
+  color: #252e45;
+  font-family:
+    "DM Sans",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.25px;
+  color: #a3aaba;
+}
+.eyebrow span {
+  margin: 0 6px;
+  color: #d0d4df;
+}
+.kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #8c82db;
+  margin: 0;
+}
+.button {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+}
+.button.primary {
+  background: #6d61de;
+  color: white;
+}
+.button.primary:hover {
+  background: #5e51cf;
+}
+.button.secondary {
+  background: #f4f4fa;
+  color: #625bc0;
+}
+.button.light {
+  background: #ffffff18;
+  color: #fff;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+.data-table th {
+  padding: 12px;
+  color: #9aa2b1;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  border-bottom: 1px solid #edf0f5;
+}
+.data-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #f1f2f6;
+  color: #596479;
+  vertical-align: middle;
+}
+.status {
+  display: inline-block;
+  padding: 5px 8px;
+  background: #eeedff;
+  color: #665bd0;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.empty {
+  color: #929aab;
+  text-align: center;
+  padding: 28px;
+  font-size: 13px;
+}
+.table-responsive {
+  overflow-x: auto;
+}

@@ -1,0 +1,203 @@
+<div class="eyebrow">
+  YOUR EVENT WORKSPACE <span> / </span> {{config.title | uppercase}}
+</div>
+<div class="page-heading">
+  <div>
+    <p class="kicker">MANAGE YOUR WORKSPACE</p>
+    <h1>{{config.title}}<span>.</span></h1>
+    <p>{{config.description}}</p>
+  </div>
+  <button class="button primary" (click)="startNew()">
+    + &nbsp; Add {{config.singular}}
+  </button>
+</div>
+<div class="alert alert-danger" *ngIf="error" role="alert">{{error}}</div>
+<div class="alert alert-success" *ngIf="message" role="status">{{message}}</div>
+<section class="panel form-panel" *ngIf="showForm">
+  <div class="panel-heading">
+    <div>
+      <p class="kicker">{{editing===null?'NEW RECORD':'UPDATE RECORD'}}</p>
+      <h2>{{editing===null?'Add':'Edit'}} {{config.singular}}</h2>
+      <p>Fields marked * are required.</p>
+    </div>
+    <button
+      class="icon-button"
+      (click)="showForm=false"
+      aria-label="Close form"
+    >
+      ×
+    </button>
+  </div>
+  <form #editor="ngForm" (ngSubmit)="save()">
+    <div class="form-grid">
+      <div class="field" *ngFor="let field of config.fields">
+        <label [for]="field.name"
+          >{{field.label}} <span *ngIf="field.required">*</span></label
+        >
+        <select
+          *ngIf="field.type==='select'"
+          [id]="field.name"
+          [name]="field.name"
+          [(ngModel)]="form[field.name]"
+          [required]="!!field.required"
+          #sel="ngModel"
+        >
+          <option [ngValue]="undefined">Select an option</option>
+          <option *ngFor="let option of field.options" [value]="option">
+            {{option}}
+          </option>
+        </select>
+        <select
+          *ngIf="field.type==='reference'"
+          [id]="field.name"
+          [name]="field.name"
+          [(ngModel)]="form[field.name]"
+          [required]="!!field.required"
+        >
+          <option [ngValue]="undefined">
+            Select {{field.label | lowercase}}
+          </option>
+          <option
+            *ngFor="let item of all[field.reference || '']"
+            [ngValue]="item[field.name]"
+          >
+            {{referenceLabel(field.reference || '',item[field.name])}}
+          </option>
+        </select>
+        <ng-container *ngIf="field.type!=='select' && field.type!=='reference'"
+          ><input
+            [id]="field.name"
+            [name]="field.name"
+            [type]="field.type"
+            [(ngModel)]="form[field.name]"
+            [required]="!!field.required"
+            [min]="field.type==='number'?1:null"
+            [maxLength]="field.max || 2000"
+            #input="ngModel"
+          /><small
+            class="field-error"
+            *ngIf="input.invalid && (input.dirty || input.touched)"
+            >Please enter a valid {{field.label | lowercase}}.</small
+          ></ng-container
+        >
+      </div>
+    </div>
+    <div class="form-actions">
+      <button
+        type="submit"
+        class="button primary"
+        [disabled]="editor.invalid || saving"
+      >
+        {{saving?'Saving…':'Save '+config.singular}}</button
+      ><button type="button" class="button secondary" (click)="showForm=false">
+        Cancel
+      </button>
+    </div>
+  </form>
+</section>
+<section class="panel" *ngIf="details">
+  <div class="panel-heading">
+    <div>
+      <p class="kicker">RECORD DETAILS</p>
+      <h2>{{config.singular | titlecase}} #{{details[config.id]}}</h2>
+    </div>
+    <button
+      class="icon-button"
+      (click)="details=null"
+      aria-label="Close details"
+    >
+      ×
+    </button>
+  </div>
+  <div class="detail-grid">
+    <div *ngFor="let field of config.fields">
+      <span>{{field.label}}</span><strong>{{display(details,field)}}</strong>
+    </div>
+  </div>
+  <div *ngIf="resource==='events'" class="event-detail">
+    <h3>Capacity & timetable</h3>
+    <p>
+      Capacity: <b>{{eventCapacity(details)}}</b> · Active:
+      <b>{{eventActive(details)}}</b> · Remaining:
+      <b>{{eventCapacity(details)-eventActive(details)}}</b>
+    </p>
+    <div *ngFor="let session of eventSessions(details)" class="session-line">
+      <b>{{session['sessionTitle']}}</b> · {{session['startDateTime']}} –
+      {{session['endDateTime']}} ·
+      {{referenceLabel('venues',session['venueId'])}} ·
+      {{referenceLabel('speakers',session['speakerId'])}} ·
+      {{session['sessionCapacity']}} seats
+    </div>
+    <p *ngIf="!eventSessions(details).length">No sessions scheduled.</p>
+  </div>
+  <button class="button secondary" (click)="edit(details)">Edit record</button>
+</section>
+<section class="panel list-panel">
+  <div class="panel-heading">
+    <div>
+      <p class="kicker">YOUR DIRECTORY</p>
+      <h2>All {{config.title | lowercase}}</h2>
+      <p>{{visible.length}} record(s) shown</p>
+    </div>
+    <button
+      *ngIf="resource==='registrations'"
+      class="button secondary"
+      (click)="exportCsv()"
+    >
+      ↓ &nbsp; Export CSV
+    </button>
+  </div>
+  <div class="filters">
+    <input
+      [(ngModel)]="query"
+      aria-label="Search records"
+      placeholder="⌕   Search records"
+    /><select
+      *ngIf="resource==='registrations'"
+      [(ngModel)]="statusFilter"
+      aria-label="Filter status"
+    >
+      <option value="">All statuses</option>
+      <option value="ACTIVE">Active</option>
+      <option value="CANCELLED">Cancelled</option>
+    </select>
+  </div>
+  <div class="empty" *ngIf="loading">Loading records…</div>
+  <div class="empty" *ngIf="!loading && !visible.length">
+    No records found. Add one to get started.
+  </div>
+  <div class="table-responsive" *ngIf="visible.length">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th *ngFor="let field of config.fields">
+            {{field.label.replace(' (auto-generated if blank)','')}}
+          </th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of visible">
+          <td>#{{row[config.id]}}</td>
+          <td *ngFor="let field of config.fields">
+            <span
+              [class.status]="field.name==='eventStatus' || field.name==='registrationStatus'"
+              >{{display(row,field)}}</span
+            >
+          </td>
+          <td class="actions">
+            <button (click)="details=row; showForm=false">Details</button
+            ><button (click)="edit(row)">Edit</button
+            ><button
+              *ngIf="resource==='registrations' && row['registrationStatus']==='ACTIVE'"
+              (click)="cancel(row)"
+            >
+              Cancel</button
+            ><button class="danger" (click)="remove(row)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

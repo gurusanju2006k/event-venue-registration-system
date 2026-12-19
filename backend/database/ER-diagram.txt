@@ -1,0 +1,9 @@
+ER relationships (each child has one REQUIRED parent):
+
+EVENTS   1 ------ 0..* EVENT_SESSIONS
+VENUES   1 ------ 0..* EVENT_SESSIONS
+SPEAKERS 1 ------ 0..* EVENT_SESSIONS
+EVENTS   1 ------ 0..* REGISTRATIONS
+
+Primary keys: event_id, venue_id, speaker_id, session_id, registration_id.
+Foreign keys: event_sessions.event_id, venue_id, speaker_id; registrations.event_id.
